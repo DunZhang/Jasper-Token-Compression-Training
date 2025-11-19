@@ -1,0 +1,42 @@
+# log
+log_with:
+  - wandb
+project_name: JasperV2
+log_init_kwargs:
+  wandb:
+    name: stage4_enhance_retrieval
+    mode: offline
+
+
+# cos;sim;rank;cosent
+used_loss: cos;cl;soft
+
+continue_train: false
+model_dir: /mnt/data/st_step_92800
+resume_model_dir: null
+attn_implementation: "flash_attention_2"
+output_dir: ./output/stage4_enhance_retrieval
+
+shuffle_data: true
+num_train_epochs: 2
+save_steps: 500
+num_warmup_steps: 0.005
+lr_scheduler_type: cosine
+
+batch_size: 8
+gradient_checkpointing: true
+
+print_debug_info_prob: 0.001
+
+
+max_length: 1030
+
+# longest or max_length
+padding: longest
+
+learning_rate: 2.0e-05
+seed: 42
+gradient_accumulation_steps: 2
+
+file_path_list_or_dir: /mnt/data/JasperV2FinetuneData__Qwen3-Embedding-8B__QZhou-Embedding__lmdb
+desc: ""
